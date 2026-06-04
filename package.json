@@ -1,0 +1,49 @@
+{
+  "name": "abac",
+  "version": "1.0.0",
+  "description": "Abac Scientific Calculator",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "build": "vite build",
+    "generate-icon": "node scripts/generate-icon.js",
+    "package": "npm run generate-icon && npm run build && electron-builder"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "@fontsource/space-mono": "^5.0.0",
+    "@fontsource/syne": "^5.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "concurrently": "^8.2.2",
+    "electron": "^32.1.2",
+    "electron-builder": "^25.1.7",
+    "vite": "^5.4.8",
+    "wait-on": "^8.0.1",
+    "sharp": "^0.33.0",
+    "png-to-ico": "^2.1.8"
+  },
+  "build": {
+    "appId": "com.abac.calculator",
+    "productName": "Abac",
+    "win": {
+      "target": "portable",
+      "icon": "public/icon.ico"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    }
+  },
+  "allowScripts": {
+    "electron@32.3.3": true,
+    "esbuild@0.21.5": true,
+    "sharp@0.33.5": true
+  }
+}
