@@ -3,12 +3,59 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!--
+      Content Security Policy (CSP)
+      ==============================
+      Controls which resources the renderer process is allowed to load or execute.
+      Each directive restricts a different resource type:
+
+        default-src 'self'
+          Fallback for any resource type not explicitly listed below.
+          'self' means only resources from the same origin (the app bundle).
+
+        script-src 'self' 'unsafe-eval'
+          'self'        — allow the bundled JS files from dist/assets/
+          'unsafe-eval' — REQUIRED by the Function() constructor in evaluate()
+                          inside scientific_calculator.jsx. Without this, Electron's
+                          renderer security blocks dynamic code evaluation and every
+                          calculation returns "Error". This is acceptable because the
+                          only input to Function() is the user's own calculator expression.
+
+        style-src 'self' 'unsafe-inline'
+          'self'          — allow bundled CSS from dist/assets/
+          'unsafe-inline' — allows the inline style attributes used throughout
+                            scientific_calculator.jsx (all styles are inline objects).
+                            Without this, Electron would block the React inline styles.
+
+        font-src 'self'
+          Only allow font files served from the same origin (the bundled
+          @fontsource woff2/woff files in dist/assets/). No Google Fonts CDN
+          requests are made — fonts are fully bundled.
+
+        img-src 'self' data:
+          'self'  — allow any bundled images
+          data:   — allow base64 data URIs (used by some React icon patterns)
+    -->
     <meta http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:;" />
+
     <title>Abac</title>
   </head>
   <body>
+    <!--
+      Root mount point for the React application.
+      ReactDOM.createRoot(document.getElementById('root')) in main.jsx
+      attaches the component tree here.
+    -->
     <div id="root"></div>
+
+    <!--
+      Vite entry point module.
+      In development: Vite serves this directly.
+      In production: Vite replaces this with the hashed bundle path
+                     (e.g. /assets/index-CbwaQHHu.js) during the build step.
+    -->
     <script type="module" src="/main.jsx"></script>
   </body>
 </html>
